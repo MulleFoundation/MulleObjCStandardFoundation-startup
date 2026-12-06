@@ -27,85 +27,95 @@ else()
 endif()
 
 #
-# Generated from sourcetree: 1F3F4A01-96B8-4CF9-AAE8-2B7AA31F7D64;mulle-stacktrace;no-all-load,no-cmake-loader,no-cmake-searchpath,no-import,no-link;
-# Disable with : `mulle-sourcetree mark mulle-stacktrace no-header`
+# Generated from sourcetree: 22022144-225F-4066-B798-914C2087B00E;mulle-stacktrace;no-cmake-loader,no-cmake-searchpath,no-dynamic-link,no-import,no-intermediate-link,no-singlephase;mulle-core-all-load,mulle-stacktrace
+# Disable with : `mulle-sourcetree mark mulle-stacktrace no-link`
 # Disable for this platform: `mulle-sourcetree mark mulle-stacktrace no-cmake-platform-${MULLE_UNAME}`
 # Disable for a sdk: `mulle-sourcetree mark mulle-stacktrace no-cmake-sdk-<name>`
 #
-foreach( _TMP_MULLE__STACKTRACE_HEADER_TARGET_TARGET mulle-stacktrace)
-   if( TARGET ${_TMP_MULLE__STACKTRACE_HEADER_TARGET_TARGET})
-      set( MULLE__STACKTRACE_HEADER_TARGET ${_TMP_MULLE__STACKTRACE_HEADER_TARGET_TARGET})
-      break()
-   endif()
-endforeach()
-if( MULLE__STACKTRACE_HEADER_TARGET)
-   set( MULLE__STACKTRACE_HEADER ${MULLE__STACKTRACE_HEADER_TARGET})
-endif()
-
-if( NOT MULLE__STACKTRACE_HEADER)
-   find_file( MULLE__STACKTRACE_HEADER NAMES
-      mulle-stacktrace.h mulle-stacktrace/mulle-stacktrace.h
-      NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
-   )
-   if( NOT MULLE__STACKTRACE_HEADER AND NOT DEPENDENCY_IGNORE_SYSTEM_HEADERS)
-      find_file( MULLE__STACKTRACE_HEADER NAMES
-         mulle-stacktrace.h mulle-stacktrace/mulle-stacktrace.h
-      )
-   endif()
-   message( STATUS "MULLE__STACKTRACE_HEADER is ${MULLE__STACKTRACE_HEADER}")
-endif()
-
-#
-# Add MULLE__STACKTRACE_HEADER to HEADER_ONLY_LIBRARIES list.
-# Disable with: `mulle-sourcetree mark mulle-stacktrace no-cmake-add`
-#
-set( HEADER_ONLY_LIBRARIES
-   ${MULLE__STACKTRACE_HEADER}
-   ${HEADER_ONLY_LIBRARIES}
-)
-if( MULLE__STACKTRACE_HEADER)
-   #
-   # Inherit ObjC loader and link dependency info.
-   # Disable with: `mulle-sourcetree mark mulle-stacktrace no-cmake-inherit`
-   #
-   get_filename_component( _TMP_MULLE__STACKTRACE_ROOT "${MULLE__STACKTRACE_HEADER}" DIRECTORY)
-   get_filename_component( _TMP_MULLE__STACKTRACE_NAME "${_TMP_MULLE__STACKTRACE_ROOT}" NAME)
-   get_filename_component( _TMP_MULLE__STACKTRACE_ROOT "${_TMP_MULLE__STACKTRACE_ROOT}" DIRECTORY)
-   get_filename_component( _TMP_MULLE__STACKTRACE_ROOT "${_TMP_MULLE__STACKTRACE_ROOT}" DIRECTORY)
-      #
-      # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
-      # Disable with: `mulle-sourcetree mark mulle-stacktrace no-cmake-dependency`
-      #
-      foreach( _TMP_MULLE__STACKTRACE_NAME IN LISTS _TMP_MULLE__STACKTRACE_NAME)
-         set( _TMP_MULLE__STACKTRACE_DIR "${_TMP_MULLE__STACKTRACE_ROOT}/include/${_TMP_MULLE__STACKTRACE_NAME}/cmake")
-         # use explicit path to avoid "surprises"
-         if( IS_DIRECTORY "${_TMP_MULLE__STACKTRACE_DIR}")
-            list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE__STACKTRACE_DIR}")
-            # we only want top level INHERIT_OBJC_DEPS, so disable them
-            if( NOT NO_INHERIT_OBJC_DEPS)
-               set( NO_INHERIT_OBJC_DEPS OFF)
-            endif()
-            list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
-            set( NO_INHERIT_OBJC_DEPS ON)
-            #
-            include( "${_TMP_MULLE__STACKTRACE_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
-            #
-            list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
-            list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
-            list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE__STACKTRACE_DIR}")
-            #
-            unset( MULLE__STACKTRACE_DEFINITIONS)
-            unset( MULLE__STACKTRACE_RENDEZVOUS_GLOBALS)
-            include( "${_TMP_MULLE__STACKTRACE_DIR}/Definitions.cmake" OPTIONAL)
-            list( APPEND INHERITED_DEFINITIONS ${MULLE__STACKTRACE_DEFINITIONS})
-            include( "${_TMP_MULLE__STACKTRACE_DIR}/Definitions.cmake" OPTIONAL)
-            list( APPEND RENDEZVOUS_GLOBALS ${MULLE__STACKTRACE_RENDEZVOUS_GLOBALS})
+if( COLLECT_STARTUP_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
+   list( APPEND STARTUP_ALL_LOAD_DEPENDENCY_LIBRARIES "mulle-core-all-load")
+else()
+   if( NOT MULLE__STACKTRACE_LIBRARY)
+      foreach( _TMP_MULLE__STACKTRACE_LIBRARY_TARGET mulle-core-all-load mulle-stacktrace)
+         if( TARGET ${_TMP_MULLE__STACKTRACE_LIBRARY_TARGET})
+            set( MULLE__STACKTRACE_LIBRARY ${_TMP_MULLE__STACKTRACE_LIBRARY_TARGET})
             break()
-         else()
-            message( STATUS "${_TMP_MULLE__STACKTRACE_DIR} not found")
          endif()
       endforeach()
-else()
-   # Disable with: `mulle-sourcetree mark mulle-stacktrace no-require`
-   message( SEND_ERROR "MULLE__STACKTRACE_HEADER was not found in mulle-stacktrace.h mulle-stacktrace/mulle-stacktrace.h")
+      if( NOT MULLE__STACKTRACE_LIBRARY)
+         find_library( MULLE__STACKTRACE_LIBRARY NAMES
+            ${CMAKE_STATIC_LIBRARY_PREFIX}mulle-core-all-load${CMAKE_DEBUG_POSTFIX}${CMAKE_STATIC_LIBRARY_SUFFIX}
+            ${CMAKE_STATIC_LIBRARY_PREFIX}mulle-core-all-load${CMAKE_STATIC_LIBRARY_SUFFIX}
+            ${CMAKE_STATIC_LIBRARY_PREFIX}mulle-stacktrace${CMAKE_DEBUG_POSTFIX}${CMAKE_STATIC_LIBRARY_SUFFIX}
+            ${CMAKE_STATIC_LIBRARY_PREFIX}mulle-stacktrace${CMAKE_STATIC_LIBRARY_SUFFIX}
+            NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
+         )
+         if( NOT MULLE__STACKTRACE_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+            find_library( MULLE__STACKTRACE_LIBRARY NAMES
+               ${CMAKE_STATIC_LIBRARY_PREFIX}mulle-core-all-load${CMAKE_DEBUG_POSTFIX}${CMAKE_STATIC_LIBRARY_SUFFIX}
+               ${CMAKE_STATIC_LIBRARY_PREFIX}mulle-core-all-load${CMAKE_STATIC_LIBRARY_SUFFIX}
+               ${CMAKE_STATIC_LIBRARY_PREFIX}mulle-stacktrace${CMAKE_DEBUG_POSTFIX}${CMAKE_STATIC_LIBRARY_SUFFIX}
+               ${CMAKE_STATIC_LIBRARY_PREFIX}mulle-stacktrace${CMAKE_STATIC_LIBRARY_SUFFIX}
+            )
+         endif()
+      endif()
+      message( STATUS "MULLE__STACKTRACE_LIBRARY is ${MULLE__STACKTRACE_LIBRARY}")
+   endif()
+   if( MULLE__STACKTRACE_LIBRARY)
+         #
+         # Add MULLE__STACKTRACE_LIBRARY to STARTUP_ALL_LOAD_DEPENDENCY_LIBRARIES list.
+         # Disable with: `mulle-sourcetree mark mulle-stacktrace no-cmake-add`
+         #
+         if( NOT ${MULLE__STACKTRACE_LIBRARY} IN_LIST STARTUP_ALL_LOAD_DEPENDENCY_LIBRARIES)
+            list( APPEND STARTUP_ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE__STACKTRACE_LIBRARY})
+         endif()
+         #
+         # Inherit information from dependency.
+         # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
+         # Disable with: `mulle-sourcetree mark mulle-stacktrace no-cmake-inherit`
+         #
+         # temporarily expand CMAKE_MODULE_PATH
+         get_filename_component( _TMP_MULLE__STACKTRACE_ROOT "${MULLE__STACKTRACE_LIBRARY}" DIRECTORY)
+         get_filename_component( _TMP_MULLE__STACKTRACE_ROOT "${_TMP_MULLE__STACKTRACE_ROOT}" DIRECTORY)
+         #
+         #
+         # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
+         # Disable with: `mulle-sourcetree mark mulle-stacktrace no-cmake-dependency`
+         #
+         foreach( _TMP_MULLE__STACKTRACE_NAME "mulle-core-all-load" "mulle-stacktrace")
+            set( _TMP_MULLE__STACKTRACE_DIR "${_TMP_MULLE__STACKTRACE_ROOT}/include/${_TMP_MULLE__STACKTRACE_NAME}/cmake")
+            # use explicit path to avoid "surprises"
+            if( IS_DIRECTORY "${_TMP_MULLE__STACKTRACE_DIR}")
+               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE__STACKTRACE_DIR}")
+               # we only want top level INHERIT_OBJC_DEPS, so disable them
+               if( NOT NO_INHERIT_OBJC_DEPS)
+                  set( NO_INHERIT_OBJC_DEPS OFF)
+               endif()
+               list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
+               set( NO_INHERIT_OBJC_DEPS ON)
+               #
+               include( "${_TMP_MULLE__STACKTRACE_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
+               #
+               list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
+               list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
+               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE__STACKTRACE_DIR}")
+               #
+               unset( MULLE__STACKTRACE_DEFINITIONS)
+               unset( MULLE__STACKTRACE_RENDEZVOUS_GLOBALS)
+               include( "${_TMP_MULLE__STACKTRACE_DIR}/Definitions.cmake" OPTIONAL)
+               list( APPEND INHERITED_DEFINITIONS ${MULLE__STACKTRACE_DEFINITIONS})
+               include( "${_TMP_MULLE__STACKTRACE_DIR}/Definitions.cmake" OPTIONAL)
+               list( APPEND RENDEZVOUS_GLOBALS ${MULLE__STACKTRACE_RENDEZVOUS_GLOBALS})
+               break()
+            else()
+               message( STATUS "${_TMP_MULLE__STACKTRACE_DIR} not found")
+            endif()
+         endforeach()
+   else()
+      # Disable with: `mulle-sourcetree mark mulle-stacktrace no-require-link`
+      message( SEND_ERROR "MULLE__STACKTRACE_LIBRARY was not found in ${CMAKE_STATIC_LIBRARY_PREFIX}mulle-core-all-load${CMAKE_DEBUG_POSTFIX}${CMAKE_STATIC_LIBRARY_SUFFIX}
+${CMAKE_STATIC_LIBRARY_PREFIX}mulle-core-all-load${CMAKE_STATIC_LIBRARY_SUFFIX}
+${CMAKE_STATIC_LIBRARY_PREFIX}mulle-stacktrace${CMAKE_DEBUG_POSTFIX}${CMAKE_STATIC_LIBRARY_SUFFIX}
+${CMAKE_STATIC_LIBRARY_PREFIX}mulle-stacktrace${CMAKE_STATIC_LIBRARY_SUFFIX}")
+   endif()
 endif()

@@ -50,7 +50,7 @@ executable.
 
 ## Add
 
-Use [mulle-sde](//github.com/mulle-sde) to add MulleObjCStandardFoundation-startup to your project:
+Use [mulle-sde](https://mulle-sde.github.io/) to add MulleObjCStandardFoundation-startup to your project:
 
 ``` sh
 mulle-sde add github:MulleFoundation/MulleObjCStandardFoundation-startup
@@ -58,7 +58,7 @@ mulle-sde add github:MulleFoundation/MulleObjCStandardFoundation-startup
 
 ## Install
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install MulleObjCStandardFoundation-startup and all dependencies:
+Use [mulle-sde](https://mulle-sde.github.io/) to build and install MulleObjCStandardFoundation-startup and all dependencies:
 
 ``` sh
 mulle-sde install --prefix /usr/local \
